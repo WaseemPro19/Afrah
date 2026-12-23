@@ -1,0 +1,4 @@
+# //يضبط نهاية الأسطر (LF أو CRLF) كي لا تظهر تعديلات وهمية بين أجهزة ويندوز
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary

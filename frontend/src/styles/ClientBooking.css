@@ -1,0 +1,631 @@
+/* تنسيقات صفحة حجز العميل مثل خطوات الحجز والتقويم والنموذج وملخص السعر وشاشة نجاح الحجز */
+/* ── Layout ── */
+.cb-page {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #fafaf8;
+  min-height: 100vh;
+  padding: 1.5rem;
+  direction: rtl;
+}
+
+.cb-inner {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.cb-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.cb-header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  color: #111;
+  margin: 0 0 4px;
+}
+
+.cb-header p {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+/* ── Step bar ── */
+.cb-stepbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  gap: 0;
+}
+
+.cb-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cb-step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  background: #f0f0ec;
+  color: #aaa;
+}
+
+.cb-step-circle.done {
+  background: #eaf3de;
+  color: #27500a;
+}
+
+.cb-step-circle.active {
+  background: #185fa5;
+  color: #fff;
+  border: 2px solid #185fa5;
+}
+
+.cb-step-label {
+  font-size: 11px;
+  color: #aaa;
+  font-weight: 400;
+}
+
+.cb-step-label.active {
+  color: #185fa5;
+  font-weight: 500;
+}
+.cb-step-label.done {
+  color: #3b6d11;
+}
+
+.cb-step-line {
+  width: 40px;
+  height: 1px;
+  background: #e0e0d8;
+  margin: 0 4px 18px;
+}
+
+.cb-step-line.done {
+  background: #97c459;
+}
+
+/* ── Card ── */
+.cb-card {
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.cb-section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* ── Month grid ── */
+.cb-months-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.cb-month-tile {
+  border: 0.5px solid #e0e0d8;
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.cb-month-tile:hover {
+  border-color: #185fa5;
+}
+.cb-month-tile.active {
+  border: 1.5px solid #185fa5;
+  background: #e6f1fb;
+}
+.cb-month-tile.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.cb-month-tile.disabled:hover {
+  border-color: #e0e0d8;
+}
+
+.cb-month-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+  margin-bottom: 2px;
+}
+
+.cb-month-tile.active .cb-month-name {
+  color: #0c447c;
+}
+
+.cb-month-year {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.cb-month-badge {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 20px;
+  padding: 2px 8px;
+  display: inline-block;
+}
+
+.cb-month-badge.avail-high {
+  color: #3b6d11;
+  background: #eaf3de;
+}
+.cb-month-badge.avail-low {
+  color: #854f0b;
+  background: #faeeda;
+}
+.cb-month-badge.avail-none {
+  color: #a32d2d;
+  background: #fcebeb;
+}
+
+/* ── Calendar ── */
+.cb-cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.cb-cal-change-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #888;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cb-cal-change-btn:hover {
+  color: #185fa5;
+}
+
+.cb-day-names {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.cb-day-name {
+  text-align: center;
+  font-size: 11px;
+  color: #bbb;
+  padding: 3px 0;
+}
+
+.cb-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cb-day {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  background: #eaf3de;
+  color: #3b6d11;
+  font-weight: 400;
+  transition: filter 0.1s;
+}
+
+.cb-day:hover {
+  filter: brightness(0.92);
+}
+.cb-day.past {
+  background: transparent;
+  color: #ddd;
+  cursor: default;
+}
+.cb-day.past:hover {
+  filter: none;
+}
+.cb-day.booked {
+  background: #fcebeb;
+  color: #e24b4a;
+  cursor: not-allowed;
+}
+.cb-day.booked:hover {
+  filter: none;
+}
+.cb-day.selected {
+  background: #185fa5;
+  color: #fff;
+  font-weight: 500;
+}
+.cb-day.today {
+  outline: 1.5px solid #888;
+  outline-offset: -1px;
+}
+.cb-day.empty {
+  background: transparent;
+  cursor: default;
+}
+.cb-day.empty:hover {
+  filter: none;
+}
+
+.cb-cal-legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 0.5px solid #f0f0e8;
+  flex-wrap: wrap;
+}
+
+.cb-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #888;
+}
+
+.cb-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* ── Form ── */
+.cb-date-badge {
+  background: #e6f1fb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cb-date-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #185fa5;
+  flex-shrink: 0;
+}
+
+.cb-date-badge-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0c447c;
+}
+
+.cb-date-badge-val {
+  font-size: 12px;
+  color: #185fa5;
+}
+
+.cb-field {
+  margin-bottom: 12px;
+}
+
+.cb-field label {
+  font-size: 12px;
+  color: #666;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cb-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #111;
+  outline: none;
+  background: #fff;
+  direction: rtl;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.cb-input:focus {
+  border-color: #185fa5;
+}
+.cb-input.error {
+  border-color: #e24b4a;
+}
+
+.cb-field-error {
+  font-size: 11px;
+  color: #a32d2d;
+  margin-top: 4px;
+}
+
+/* ── Price summary ── */
+.cb-price-box {
+  background: #f7f7f5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.cb-price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.cb-price-row span:first-child {
+  font-size: 13px;
+  color: #888;
+}
+.cb-price-row span:last-child {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cb-price-divider {
+  border: none;
+  border-top: 0.5px solid #e8e8e8;
+  margin: 6px 0;
+}
+
+.cb-price-remaining {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cb-price-remaining span {
+  font-size: 12px;
+  color: #bbb;
+}
+
+/* ── Buttons ── */
+.cb-btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #185fa5;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.cb-btn-primary:hover {
+  background: #0c447c;
+}
+.cb-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cb-btn-ghost {
+  width: 100%;
+  padding: 11px;
+  background: none;
+  border: 0.5px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  margin-top: 8px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+.cb-btn-ghost:hover {
+  border-color: #888;
+}
+
+/* ── Success ── */
+.cb-success {
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.cb-success-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #eaf3de;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 24px;
+  color: #27500a;
+}
+
+.cb-success h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111;
+  margin: 0 0 6px;
+}
+
+.cb-success p {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 1.25rem;
+  line-height: 1.8;
+}
+
+.cb-summary {
+  background: #f7f7f5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: right;
+  margin-bottom: 1.25rem;
+}
+
+.cb-summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 0.5px solid #ebebeb;
+}
+
+.cb-summary-row:last-child {
+  border-bottom: none;
+}
+
+.cb-summary-row span:first-child {
+  font-size: 12px;
+  color: #888;
+}
+.cb-summary-row span:last-child {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111;
+}
+
+/* ── Toast ── */
+.cb-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #185fa5;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  z-index: 9999;
+  animation: cb-fadeIn 0.3s ease;
+}
+
+@keyframes cb-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ── Loading ── */
+.cb-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #fafaf8;
+  color: #888;
+  font-size: 14px;
+}
+
+/* ── طريقة الدفع ── */
+.cb-pay-methods {
+  display: flex;
+  gap: 10px;
+}
+.cb-pay-method-btn {
+  flex: 1;
+  padding: 11px 10px;
+  border: 1.5px solid #e0e0d8;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  text-align: center;
+}
+.cb-pay-method-btn:hover {
+  border-color: #185fa5;
+  color: #185fa5;
+  background: #f0f6ff;
+}
+.cb-pay-method-btn.active {
+  border: 2px solid #185fa5;
+  background: #e6f1fb;
+  color: #0c447c;
+  font-weight: 500;
+}
+
+/* ── أزرار التواصل في صفحة النجاح ── */
+.cb-contact-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.cb-btn-whatsapp {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+  border: none;
+  font-family: inherit;
+}
+
+.cb-btn-whatsapp:hover {
+  background: #1da851;
+}
+
+.cb-btn-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  background: none;
+  border: 1.5px solid #185fa5;
+  color: #185fa5;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.cb-btn-call:hover {
+  background: #e6f1fb;
+}

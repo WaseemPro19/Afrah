@@ -1,0 +1,303 @@
+/* تنسيقات المكونات الإضافية بنفس ألوان المشروع */
+.ex-page {
+  min-height: 100vh;
+  background: #fafaf8;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  padding: 1.5rem 1rem;
+}
+.ex-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.ex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.ex-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #111;
+}
+.ex-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ex-card {
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.ex-card h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #0c447c;
+}
+.ex-table-wrap {
+  overflow-x: auto;
+}
+.ex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ex-table th {
+  text-align: start;
+  font-weight: 500;
+  color: #888;
+  padding: 8px 10px;
+  border-bottom: 0.5px solid #e0e0d8;
+  white-space: nowrap;
+}
+.ex-table td {
+  padding: 9px 10px;
+  border-bottom: 0.5px solid #f0f0ea;
+  vertical-align: top;
+}
+.ex-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  background: #f0f0ea;
+  color: #555;
+}
+.ex-badge.green {
+  background: #eaf3de;
+  color: #27500a;
+}
+.ex-badge.amber {
+  background: #faeeda;
+  color: #633806;
+}
+.ex-badge.red {
+  background: #fcebeb;
+  color: #a32d2d;
+}
+.ex-badge.blue {
+  background: #e6f1fb;
+  color: #0c447c;
+}
+.ex-input,
+.ex-select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 0.5px solid #d0d0c8;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+.ex-input:focus,
+.ex-select:focus {
+  outline: none;
+  border-color: #185fa5;
+  box-shadow: 0 0 0 3px #e6f1fb;
+}
+.ex-label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+.ex-field {
+  margin-bottom: 12px;
+}
+.ex-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ex-row > * {
+  flex: 1;
+  min-width: 150px;
+}
+.ex-err {
+  background: #fcebeb;
+  color: #a32d2d;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.ex-ok {
+  color: #3b6d11;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ex-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.ex-seg {
+  display: inline-flex;
+  border: 0.5px solid #d0d0c8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ex-seg button {
+  border: none;
+  background: #fff;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ex-seg button.active {
+  background: #185fa5;
+  color: #fff;
+}
+.ex-bell {
+  position: relative;
+}
+.ex-bell-btn {
+  position: relative;
+}
+.ex-bell-count {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -6px;
+  background: #e24b4a;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 11px;
+  padding: 1px 6px;
+}
+.ex-bell-panel {
+  position: absolute;
+  top: 110%;
+  inset-inline-end: 0;
+  width: 320px;
+  max-width: 86vw;
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  z-index: 900;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.ex-bell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 0.5px solid #e0e0d8;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ex-bell-head button {
+  background: none;
+  border: none;
+  color: #185fa5;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ex-note {
+  padding: 10px 12px;
+  border-bottom: 0.5px solid #f0f0ea;
+  font-size: 13px;
+}
+.ex-note.unread {
+  background: #e6f1fb;
+}
+.ex-note small {
+  color: #888;
+  display: block;
+  margin-top: 2px;
+}
+.ex-account-link {
+  position: fixed;
+  bottom: 14px;
+  inset-inline-start: 14px;
+  font-size: 12px;
+  color: #185fa5;
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 20px;
+  padding: 6px 12px;
+  text-decoration: none;
+  z-index: 50;
+}
+.ex-bk {
+  border: 0.5px solid #e0e0d8;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.ex-bk-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.ex-bk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.ex-bk-grid span {
+  display: block;
+  color: #888;
+  font-size: 11px;
+}
+.ex-bar {
+  height: 6px;
+  background: #e8e8e0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.ex-bar > div {
+  height: 100%;
+  background: #185fa5;
+}
+.ex-bar.full > div {
+  background: #639922;
+}
+@media (max-width: 640px) {
+  .ex-page {
+    padding: 1rem 0.75rem;
+  }
+}
+
+.ex-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+.ex-pager-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ex-pager-btns button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ex-pager-cur {
+  min-width: 56px;
+  text-align: center;
+}

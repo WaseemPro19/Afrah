@@ -1,0 +1,184 @@
+/* AdminLogin.css — تنسيقات صفحة تسجيل الدخول (login-)، بألوان المشروع (#185FA5). */
+.login-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafaf8;
+  position: relative;
+  overflow: hidden;
+  direction: rtl;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  padding: 16px;
+}
+.login-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+}
+.blob-1 {
+  width: 320px;
+  height: 320px;
+  background: #e6f1fb;
+  top: -80px;
+  right: -60px;
+}
+.blob-2 {
+  width: 260px;
+  height: 260px;
+  background: #eaf3de;
+  bottom: -70px;
+  left: -50px;
+}
+.blob-3 {
+  width: 200px;
+  height: 200px;
+  background: #faeeda;
+  top: 45%;
+  left: 55%;
+}
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 10px 40px rgba(24, 95, 165, 0.08);
+}
+.login-icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.login-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #e6f1fb;
+  color: #185fa5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: #0c447c;
+  margin: 0 0 4px;
+}
+.login-subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 22px;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+.field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.field-icon {
+  position: absolute;
+  right: 12px;
+  color: #999;
+  display: flex;
+}
+.field-input {
+  width: 100%;
+  padding: 11px 38px;
+  border: 0.5px solid #d0d0c8;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fafaf8;
+  box-sizing: border-box;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.field-input:focus {
+  border-color: #185fa5;
+  box-shadow: 0 0 0 3px #e6f1fb;
+  background: #fff;
+}
+.toggle-pass {
+  position: absolute;
+  left: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  padding: 4px;
+}
+.error-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fcebeb;
+  color: #a32d2d;
+  border: 0.5px solid #e24b4a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.login-btn {
+  padding: 12px;
+  background: #185fa5;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.login-btn:hover:not(:disabled) {
+  background: #0c447c;
+}
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,115 @@
+// مخطط قاعدة PostgreSQL (Prisma): الأدوار والمستخدمون والعملاء وأنواع المناسبات والحجوزات والدفعات وإعدادات القاعة والأيام المغلقة أو ذات السعر الخاص.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RoleName {
+  ADMIN
+  HALL_MANAGER
+  CUSTOMER
+}
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+enum PayMethod {
+  TRANSFER
+  CASH
+  UNSET
+}
+
+model Role {
+  id    Int      @id @default(autoincrement())
+  name  RoleName @unique
+  users User[]
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  roleId       Int
+  role         Role     @relation(fields: [roleId], references: [id])
+  createdAt    DateTime @default(now())
+  customer     Customer?
+}
+
+model Customer {
+  id        Int       @id @default(autoincrement())
+  fullName  String
+  phone     String
+  userId    Int?      @unique
+  user      User?     @relation(fields: [userId], references: [id])
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  @@index([phone])
+}
+
+model EventType {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  active   Boolean   @default(true)
+  bookings Booking[]
+}
+
+model Booking {
+  id          Int           @id @default(autoincrement())
+  customerId  Int
+  customer    Customer      @relation(fields: [customerId], references: [id])
+  eventTypeId Int
+  eventType   EventType     @relation(fields: [eventTypeId], references: [id])
+  eventDate   DateTime      @db.Date
+  status      BookingStatus @default(PENDING)
+  payMethod   PayMethod
+  notes       String?
+  basePrice   Decimal       @db.Decimal(10, 2)
+  extraFees   Decimal       @default(0) @db.Decimal(10, 2)
+  discount    Decimal       @default(0) @db.Decimal(10, 2)
+  totalPrice  Decimal       @db.Decimal(10, 2)
+  depositDue  Decimal       @db.Decimal(10, 2)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  payments    Payment[]
+  @@index([eventDate])
+  @@index([status])
+  // + partial unique index (eventDate WHERE status='CONFIRMED') يُضاف في migration SQL
+}
+
+model Payment {
+  id        Int       @id @default(autoincrement())
+  bookingId Int
+  booking   Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  amount    Decimal   @db.Decimal(10, 2)
+  method    PayMethod
+  paidAt    DateTime  @default(now())
+  @@index([bookingId])
+}
+
+model HallSetting {
+  id             Int     @id @default(1)
+  hallName       String  @default("قاعة أفراح")
+  phone          String?
+  whatsappPhone  String?
+  address        String?
+  latitude       Float?
+  longitude      Float?
+  basePrice      Decimal @default(2500) @db.Decimal(10, 2)
+  depositAmount  Decimal @default(500) @db.Decimal(10, 2)
+  notes          String?
+}
+
+model AvailabilityDate {
+  date      DateTime @id @db.Date
+  blocked   Boolean  @default(true)
+  price     Decimal? @db.Decimal(10, 2)
+  reason    String?
+}

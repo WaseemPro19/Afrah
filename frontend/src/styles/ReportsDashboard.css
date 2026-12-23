@@ -1,0 +1,637 @@
+/* ReportsDashboard.css — تنسيقات صفحة التقارير (البادئة rp-): الفلاتر والبطاقات والرسم والجداول وأنماط الطباعة. */
+
+/* ─── Page ─────────────────────────────────────────────────────────────────── */
+.rp-page {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  padding: 1.75rem 1.25rem;
+  direction: rtl;
+}
+.rp-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.rp-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #888;
+  font-size: 14px;
+}
+
+/* ─── Header ────────────────────────────────────────────────────────────────── */
+.rp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.rp-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 4px;
+}
+.rp-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+.rp-export-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #185fa5;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rp-export-btn:hover {
+  background: #0c447c;
+}
+.rp-export-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.rp-export-icon {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ─── Filters ───────────────────────────────────────────────────────────────── */
+.rp-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.rp-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rp-filter-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rp-select {
+  padding: 8px 12px;
+  border: 0.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #111;
+  background: #fff;
+  outline: none;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 130px;
+}
+.rp-select:focus {
+  border-color: #185fa5;
+}
+.rp-search-group {
+  flex: 1;
+  min-width: 180px;
+}
+.rp-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.rp-search-icon {
+  position: absolute;
+  right: 10px;
+  font-size: 17px;
+  color: #aaa;
+  pointer-events: none;
+}
+.rp-search {
+  width: 100%;
+  padding: 8px 34px 8px 32px;
+  border: 0.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #111;
+  background: #fff;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.rp-search:focus {
+  border-color: #185fa5;
+}
+.rp-search-clear {
+  position: absolute;
+  left: 10px;
+  background: none;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+.rp-search-clear:hover {
+  color: #555;
+}
+
+/* ─── Summary Cards ─────────────────────────────────────────────────────────── */
+.rp-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.rp-card {
+  border-radius: 14px;
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+}
+.rp-card::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  opacity: 0.12;
+}
+.rp-card-blue {
+  background: #e6f1fb;
+}
+.rp-card-blue::before {
+  background: #185fa5;
+}
+.rp-card-indigo {
+  background: #eeecfd;
+}
+.rp-card-indigo::before {
+  background: #5046e5;
+}
+.rp-card-green {
+  background: #eaf3de;
+}
+.rp-card-green::before {
+  background: #3b6d11;
+}
+.rp-card-amber {
+  background: #faeeda;
+}
+.rp-card-amber::before {
+  background: #854f0b;
+}
+.rp-card-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.rp-card-value {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.rp-card-sub {
+  font-size: 11px;
+  color: #888;
+}
+
+/* ─── Bar Chart ─────────────────────────────────────────────────────────────── */
+.rp-chart-card {
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.rp-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+.rp-chart-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+}
+.rp-chart-note {
+  font-size: 12px;
+  color: #aaa;
+}
+.rp-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+  padding-bottom: 22px;
+  position: relative;
+}
+.rp-chart::before {
+  content: "";
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  height: 0.5px;
+  background: #e8e8e0;
+}
+.rp-chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+}
+.rp-chart-bar-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  padding: 0 2px;
+}
+.rp-chart-bar {
+  width: 100%;
+  min-height: 2px;
+  background: #185fa5;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.4s ease;
+  cursor: pointer;
+}
+.rp-chart-bar:hover {
+  background: #0c447c;
+}
+.rp-chart-label {
+  font-size: 10px;
+  color: #aaa;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.rp-chart-val {
+  font-size: 9px;
+  color: #bbb;
+  margin-top: 1px;
+}
+
+/* ─── Empty State ───────────────────────────────────────────────────────────── */
+.rp-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #fff;
+  border-radius: 14px;
+  border: 0.5px solid #e0e0d8;
+}
+.rp-empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.rp-empty-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6px;
+}
+.rp-empty-sub {
+  font-size: 13px;
+  color: #888;
+}
+
+/* ─── Month Card ────────────────────────────────────────────────────────────── */
+.rp-month-card {
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.rp-month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #185fa5 0%, #0c447c 100%);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rp-month-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rp-month-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+.rp-month-count {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+.rp-month-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.rp-mstat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.rp-mstat-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 2px;
+}
+.rp-mstat-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* شريط التقدم */
+.rp-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: #f7f7f5;
+  border-bottom: 0.5px solid #eeeeea;
+}
+.rp-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #e0e0d8;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.rp-progress-fill {
+  height: 100%;
+  background: #3b6d11;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+.rp-progress-pct {
+  font-size: 12px;
+  color: #3b6d11;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* ─── Table ─────────────────────────────────────────────────────────────────── */
+.rp-table-scroll {
+  overflow-x: auto;
+}
+.rp-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.rp-table thead tr {
+  background: #f7f7f5;
+}
+.rp-table th {
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-align: right;
+  border-bottom: 0.5px solid #e8e8e0;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.rp-table tbody td {
+  padding: 11px 12px;
+  font-size: 13px;
+  color: #333;
+  border-bottom: 0.5px solid #f0f0e8;
+  vertical-align: middle;
+}
+.rp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.rp-row-even {
+  background: #fafafa;
+}
+.rp-table tbody tr:hover {
+  background: #f0f6ff;
+  transition: background 0.1s;
+}
+
+/* أعمدة خاصة */
+.rp-td-num {
+  font-size: 12px;
+  color: #aaa;
+  width: 36px;
+  text-align: center;
+}
+.rp-client-name {
+  font-weight: 500;
+  font-size: 13px;
+  color: #111;
+}
+.rp-client-phone {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 1px;
+}
+.rp-td-date {
+  font-size: 12px;
+  color: #555;
+  white-space: nowrap;
+}
+.rp-td-amount {
+  font-weight: 500;
+  color: #111;
+}
+.rp-td-paid {
+  font-weight: 500;
+  color: #27500a;
+}
+.rp-td-rem {
+  font-weight: 500;
+  color: #a32d2d;
+}
+.rp-td-zero {
+  font-weight: 500;
+  color: #27500a;
+}
+
+/* تذييل الجدول */
+.rp-table tfoot tr {
+  background: #f0f6ec;
+}
+.rp-table tfoot td {
+  padding: 10px 12px;
+  font-size: 12px;
+  border-top: 1px solid #c8ddc0;
+}
+.rp-tfoot-label {
+  font-weight: 600;
+  color: #27500a;
+}
+.rp-tfoot-amount {
+  font-weight: 600;
+  color: #111;
+}
+.rp-tfoot-paid {
+  font-weight: 600;
+  color: #27500a;
+}
+.rp-tfoot-rem {
+  font-weight: 600;
+}
+.rp-tfoot-count {
+  font-size: 11px;
+  color: #666;
+}
+
+/* ─── Payment Badges ────────────────────────────────────────────────────────── */
+.rp-pay-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rp-pay-full {
+  background: #eaf3de;
+  color: #27500a;
+}
+.rp-pay-partial {
+  background: #faeeda;
+  color: #633806;
+}
+.rp-pay-none {
+  background: #fcebeb;
+  color: #a32d2d;
+}
+
+/* ─── Colors ────────────────────────────────────────────────────────────────── */
+.rp-green {
+  color: #27500a;
+}
+.rp-red {
+  color: #a32d2d;
+}
+
+/* ─── Annual Summary ────────────────────────────────────────────────────────── */
+.rp-annual-summary {
+  background: linear-gradient(135deg, #0c447c 0%, #185fa5 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+.rp-annual-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+.rp-annual-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.rp-annual-item {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 14px 8px;
+}
+.rp-annual-val {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.rp-annual-lbl {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.rp-annual-item .rp-green {
+  color: #90e07a;
+}
+.rp-annual-item .rp-red {
+  color: #ff9999;
+}
+
+/* ─── Print styles ──────────────────────────────────────────────────────────── */
+@media print {
+  .rp-filters,
+  .rp-export-btn,
+  .rp-chart-card {
+    display: none !important;
+  }
+  .rp-page {
+    background: #fff;
+    padding: 0;
+  }
+  .rp-card {
+    border: 1px solid #ddd !important;
+  }
+  .rp-month-card {
+    break-inside: avoid;
+    border: 1px solid #ddd !important;
+    margin-bottom: 1rem;
+  }
+  .rp-month-header {
+    background: #185fa5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .rp-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rp-annual-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .rp-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rp-annual-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rp-month-stats {
+    display: none;
+  }
+  .rp-title {
+    font-size: 20px;
+  }
+}

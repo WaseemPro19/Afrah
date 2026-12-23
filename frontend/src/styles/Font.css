@@ -1,0 +1,86 @@
+/* الخط الموحد للمشروع من نوع كايرو بأوزان مختلفة
+   إذا ما تحمّل بسبب انقطاع النت بتشتغل الخطوط العربية البديلة
+  */
+:root {
+  --font-arabic:
+    "Cairo", "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic",
+    "Geeza Pro", "Arabic Typesetting", Arial, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* الأساس: كل العناصر بما فيها عناصر النماذج التي لا ترث الخط افتراضياً */
+body,
+button,
+input,
+select,
+textarea,
+optgroup,
+option,
+table,
+dialog {
+  font-family: var(--font-arabic);
+}
+/* الحاويات الأصلية كانت تعرّف Segoe UI بنفسها؛ نوحّدها مع بقاء بقية الخصائص كما هي */
+.ad-page,
+.rp-page,
+.rp-loading,
+.cb-page,
+.cb-loading,
+.ad-loading,
+.ex-page,
+.login-root,
+.ad-modal,
+.ad-confirm,
+.ex-bell-panel,
+.hb-drawer,
+.hb-wa-fab,
+.hb-load-error {
+  font-family: var(--font-arabic);
+}
+/* أي عنصر آخر يعرّف خطاً خاصاً به يرث الخط الموحد (خصوصية صفرية فلا تغلب قواعد الصفحات المقصودة) */
+*,
+*::before,
+*::after {
+  font-family: var(--font-arabic);
+}
+
+/* قراءة عربية مريحة: الحروف العربية متصلة فلا يجوز تباعد الحروف أبداً */
+body {
+  line-height: 1.65;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-synthesis: none;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+/* بعض قواعد CSS الأصلية تضيف letter-spacing لتسميات بالأحرف الكبيرة؛ في العربية يقطع اتصال الحروف فيُلغى */
+* {
+  letter-spacing: 0 !important;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.4;
+}
+button,
+input,
+select,
+textarea {
+  line-height: 1.5;
+}
+table {
+  line-height: 1.55;
+}
+/* الأرقام والبريد والهاتف تبقى مقروءة داخل نص عربي */
+input[dir="ltr"],
+td[dir="ltr"] {
+  font-feature-settings: "tnum" 1;
+}

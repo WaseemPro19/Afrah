@@ -1,0 +1,84 @@
+/* تنسيقات تبويب الإعدادات لتنظيم المسافات وترتيب العناصر بالشبكة مع الحفاظ على ألوان المشروع والوضع الداكن */
+.ad-settings-wrap {
+  padding-top: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+.ad-settings-wrap > * {
+  min-width: 0;
+}
+.ad-settings-wrap .ad-settings-section {
+  padding: 12px 16px;
+  margin: 0;
+  border-radius: 12px;
+}
+.ad-settings-wrap .ad-settings-section-title {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+}
+.ad-settings-wrap .ad-settings-grid {
+  gap: 8px 14px;
+}
+
+/* المعاينة: صفوف أضيق */
+.ad-settings-wrap .ad-settings-preview {
+  padding: 8px 12px;
+  margin-top: 8px;
+}
+.ad-settings-wrap .ad-settings-preview-title {
+  margin-bottom: 4px;
+}
+.ad-settings-wrap .ad-settings-preview-row {
+  padding: 3px 0;
+}
+
+.ad-settings-wrap .ad-settings-actions {
+  padding: 2px 0;
+}
+.ad-settings-wrap .ad-settings-block {
+  margin-top: 0;
+}
+
+/* الملاحظات: تملأ ارتفاع البطاقة المجاورة */
+.ad-settings-wrap .ad-settings-notes {
+  display: flex;
+  flex-direction: column;
+}
+.ad-settings-wrap .ad-settings-notes textarea {
+  flex: 1;
+  min-height: 64px;
+}
+
+/* سطح المكتب: عمودان للأقسام (الأسعار | الملاحظات) والباقي بعرض كامل */
+@media (min-width: 992px) {
+  .ad-settings-wrap {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+  }
+  .ad-settings-wrap > :first-child,
+  .ad-settings-wrap > .ad-settings-actions,
+  .ad-settings-wrap > .ad-settings-block {
+    grid-column: 1 / -1;
+  }
+}
+/* لوحي: الأقسام متتالية والحقول بعمودين */
+@media (min-width: 641px) and (max-width: 991px) {
+  .ad-settings-wrap .ad-settings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* جوال: عمود واحد */
+@media (max-width: 640px) {
+  .ad-settings-wrap .ad-settings-section {
+    padding: 10px 12px;
+  }
+  .ad-settings-wrap .ad-settings-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ad-settings-wrap .ad-settings-actions button {
+    flex: 1;
+  }
+}

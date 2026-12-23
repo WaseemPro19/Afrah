@@ -1,0 +1,12 @@
+// @Roles لتحديد الأدوار المسموح لها بالمسار، ونوع AuthUser للمستخدم الحالي.
+import { SetMetadata } from '@nestjs/common';
+import type { RoleName } from '../generated/prisma/enums.js';
+
+export const ROLES_KEY = 'roles';
+export const Roles = (...roles: RoleName[]) => SetMetadata(ROLES_KEY, roles);
+
+export interface AuthUser {
+  id: number;
+  email: string;
+  role: RoleName;
+}

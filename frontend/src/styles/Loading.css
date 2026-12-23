@@ -1,0 +1,145 @@
+/* Loading.css — تنسيق مؤشر التحميل (components/LoadingSpinner.tsx) بـ CSS فقط.
+   لونه من هوية المشروع (#185fa5) ويتبدل تلقائياً في الوضع الداكن. */
+:root {
+  --hb-spin: #185fa5;
+  --hb-spin-track: rgba(24, 95, 165, 0.16);
+  --hb-page-bg: #fafaf8;
+}
+html[data-theme="dark"] {
+  --hb-spin: #6aa7e0;
+  --hb-spin-track: rgba(106, 167, 224, 0.22);
+  --hb-page-bg: #0e1013;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hb-spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  flex: none;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--hb-spin-track);
+  border-top-color: var(--hb-spin);
+  animation: spin 0.8s linear infinite;
+}
+.hb-spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+.hb-spinner--md {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+}
+.hb-spinner--lg {
+  width: 44px;
+  height: 44px;
+  border-width: 4px;
+}
+
+/* داخل الأزرار والنص: يرث لون الزر */
+.hb-spin-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+.hb-spin-inline .hb-spinner {
+  border-color: rgba(128, 128, 128, 0.35);
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  border-top-color: currentColor;
+}
+/* في منطقة محمّلة (فوق جدول) يكون بلون الهوية */
+.hb-region-overlay .hb-spin-inline .hb-spinner {
+  border-color: var(--hb-spin-track);
+  border-top-color: var(--hb-spin);
+}
+
+.hb-spin-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hb-spin-wrap--block {
+  padding: 48px 16px;
+  min-height: 140px;
+}
+.hb-spin-wrap--block.hb-spin-compact {
+  padding: 16px;
+  min-height: 0;
+}
+.hb-spin-wrap--page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--hb-page-bg);
+}
+
+/* زر ينتظر الخادم: الدوّار في الوسط والنص يبقى (مخفياً) ليثبت عرض الزر */
+.hb-busy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hb-busy-text {
+  visibility: hidden;
+}
+.hb-busy > .hb-spin-inline {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* منطقة (جدول/بطاقة) تُعاد تعبئتها: تُعتّم ويظهر دوّار فوقها دون إخفاء الصفحة */
+.hb-region {
+  position: relative;
+}
+.hb-region-content {
+  transition: opacity 0.15s ease;
+}
+.hb-region.is-fetching .hb-region-content {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.hb-region-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 56px;
+  pointer-events: none;
+}
+
+/* خطأ تحميل + إعادة محاولة */
+.hb-load-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: #a32d2d;
+  padding: 32px 16px;
+}
+.hb-load-error--page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+  background: var(--hb-page-bg);
+}
+html[data-theme="dark"] .hb-load-error {
+  color: #f09595;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-spinner {
+    animation-duration: 1.6s;
+  }
+}
