@@ -1,48 +1,89 @@
-// تصدير تقرير الحجوزات بصيغة بي دي اف عن طريق نافذة الطباعة مع دعم اللغة العربية بدون الحاجة لمكتبات خطوط
+//هنا بنعمل  تصدير تقرير الحجوزات بصيغة بي دي اف عن طريق نافذة الطباعة مع دعم اللغة العربية بدون الحاجة لمكتبات خطوط 
 import { tr, dateLocale } from "../prefs/i18n";
+
 import type { Booking } from "../api/adapters";
 
-interface MonthSummary { totalAmount: number; collected: number; count?: number; [k: string]: number | undefined }
-interface MonthGroup { monthLabel: string; rows: Booking[]; summary: MonthSummary }
+//بنجيب البيانات
+interface MonthSummary {
+  totalAmount: number;
+  collected: number;
+  count?: number;
+  [k: string]: number | undefined;
+}
+interface MonthGroup {
+  monthLabel: string;
+  rows: Booking[];
+  summary: MonthSummary;
+}
 
+//دالة الووقت
 function fmtDate(d?: string | null) {
   if (!d) return "-";
+
   return new Date(d).toLocaleDateString(dateLocale, {
-    weekday: "long", day: "numeric", month: "long", year: "numeric",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
   });
 }
 
-// حماية التقرير من الأكواد الضارة في الأسماء التي يدخلها المستخدمون
+//  هنا بنعمل حماية التقرير من الأكواد الضارة في الأسماء التي يدخلها المستخدمون 
+
 const esc = (v: unknown): string =>
-  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+
+  String(v ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ] as string,
+  );
 
 function getPayStatus(b: { total: number; deposit: number }) {
   const rem = (b.total || 0) - (b.deposit || 0);
-  if (rem === 0)      return { label: tr("مدفوع بالكامل"), color: "#1D9E75",  bg: "#e8fff7" };
-  if (b.deposit > 0) return { label: tr("دفع جزئي"),       color: "#854f0b",  bg: "#faeeda" };
-  return               { label: tr("غير مدفوع"),            color: "#a32d2d",  bg: "#fcebeb" };
+  if (rem === 0)
+    return { label: tr("مدفوع بالكامل"), color: "#1D9E75", bg: "#e8fff7" };
+  
+  if (b.deposit > 0)
+    return { label: tr("دفع جزئي"), color: "#854f0b", bg: "#faeeda" };
+  return { label: tr("غير مدفوع"), color: "#a32d2d", bg: "#fcebeb" };
 }
 
-const exportPDF = ({ filtered, grouped, year, venueName: rawVenueName = "" }: { filtered: Booking[]; grouped: MonthGroup[]; year: number; venueName?: string }) => {
+const exportPDF = ({
+  filtered,
+  grouped,
+  year,
+  venueName: rawVenueName = "",
+}: 
+{
+  filtered: Booking[];
+  grouped: MonthGroup[];
+  year: number;
+  venueName?: string;
+}) => {
   const venueName = esc(rawVenueName);
-  const totalRev  = filtered.reduce((s: number, b) => s + (b.total   || 0), 0);
+  const totalRev = filtered.reduce((s: number, b) => s + (b.total || 0), 0);
   const collected = filtered.reduce((s: number, b) => s + (b.deposit || 0), 0);
   const remaining = totalRev - collected;
-  const today     = new Date().toLocaleString(dateLocale);
+  const today = new Date().toLocaleString(dateLocale);
 
   // جداول الأشهر
-  const monthsTables = grouped.map(({ monthLabel, rows, summary }) => {
-    if (rows.length === 0) return "";
+  const monthsTables = grouped
+    .map(({ monthLabel, rows, summary }) => {
+      if (rows.length === 0) return "";
 
-    const footRem = summary.totalAmount - summary.collected;
-    const pct     = summary.totalAmount > 0
-      ? Math.round((summary.collected / summary.totalAmount) * 100)
-      : 0;
+      const footRem = summary.totalAmount - summary.collected;
+      const pct =
+        summary.totalAmount > 0
+          ? Math.round((summary.collected / summary.totalAmount) * 100)
+          : 0;
 
-    const bodyRows = rows.map((b: Booking, i: number) => {
-      const rem = (b.total || 0) - (b.deposit || 0);
-      const pay = getPayStatus(b);
-      return `
+      const bodyRows = rows
+        .map((b: Booking, i: number) => {
+          const rem = (b.total || 0) - (b.deposit || 0);
+          const pay = getPayStatus(b);
+          return `
         <tr>
           <td style="text-align:center;color:#aaa">${i + 1}</td>
           <td>
@@ -51,7 +92,7 @@ const exportPDF = ({ filtered, grouped, year, venueName: rawVenueName = "" }: { 
           </td>
           <td>${b.event ? esc(tr(b.event)) : "-"}</td>
           <td style="white-space:nowrap">${fmtDate(b.date)}</td>
-          <td style="font-weight:600">${(b.total   || 0).toLocaleString()} ₪</td>
+          <td style="font-weight:600">${(b.total || 0).toLocaleString()} ₪</td>
           <td style="color:#1D9E75;font-weight:600">${(b.deposit || 0).toLocaleString()} ₪</td>
           <td style="color:${rem > 0 ? "#a32d2d" : "#1D9E75"};font-weight:600">${rem.toLocaleString()} ₪</td>
           <td>
@@ -62,9 +103,10 @@ const exportPDF = ({ filtered, grouped, year, venueName: rawVenueName = "" }: { 
           </td>
         </tr>
       `;
-    }).join("");
+        })
+        .join("");
 
-    return `
+      return `
       <!-- ${tr("شهر:")} ${monthLabel} -->
       <div class="month-block">
         <div class="month-header">
@@ -72,6 +114,8 @@ const exportPDF = ({ filtered, grouped, year, venueName: rawVenueName = "" }: { 
             <span class="month-name">${monthLabel} ${year}</span>
             <span class="month-badge">${rows.length} ${tr("حجز")}</span>
           </div>
+
+
           <div class="month-stats">
             <span>${tr("الإجمالي:")} <strong>${summary.totalAmount.toLocaleString()} ₪</strong></span>
             <span style="color:#90e090">${tr("محصّل:")} <strong>${summary.collected.toLocaleString()} ₪</strong></span>
@@ -112,10 +156,13 @@ const exportPDF = ({ filtered, grouped, year, venueName: rawVenueName = "" }: { 
         </table>
       </div>
     `;
-  }).join("");
+    })
+    .join("");
 
   // الملخص السنوي
-  const annualSection = grouped.length > 1 ? `
+  const annualSection =
+    grouped.length > 1
+      ? `
     <div class="annual-summary">
       <div class="annual-title">${tr("الملخص السنوي")} — ${year}</div>
       <div class="annual-grid">
@@ -145,7 +192,8 @@ const exportPDF = ({ filtered, grouped, year, venueName: rawVenueName = "" }: { 
         </div>
       </div>
     </div>
-  ` : "";
+  `
+      : "";
 
   // صفحة الـ HTML كاملة
   const htmlContent = `
@@ -316,15 +364,24 @@ const exportPDF = ({ filtered, grouped, year, venueName: rawVenueName = "" }: { 
   `;
 
   const printWindow = window.open("", "_blank", "width=1000,height=750");
-  if (!printWindow) { alert(tr("اسمح بالنوافذ المنبثقة لتصدير PDF")); return; }
+  if (!printWindow) {
+    alert(tr("اسمح بالنوافذ المنبثقة لتصدير PDF"));
+    return;
+  }
   printWindow.document.write(htmlContent);
   printWindow.document.close();
   printWindow.focus();
   // نطبع بعد جاهزية خط Cairo (بحد أقصى ثانيتان إن تعذّر تحميله)
   setTimeout(() => {
     const fonts = printWindow.document.fonts;
-    if (!fonts?.ready) { printWindow.print(); return; }
-    void Promise.race([fonts.ready, new Promise((r) => setTimeout(r, 2000))]).then(() => printWindow.print());
+    if (!fonts?.ready) {
+      printWindow.print();
+      return;
+    }
+    void Promise.race([
+      fonts.ready,
+      new Promise((r) => setTimeout(r, 2000)),
+    ]).then(() => printWindow.print());
   }, 600);
 };
 
