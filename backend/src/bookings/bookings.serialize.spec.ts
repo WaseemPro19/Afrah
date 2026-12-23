@@ -14,4 +14,5 @@ describe('financial calculation (serialize)', () => {
   it('partial = deposit only', () => { const b = serialize(base(2500, [500])); expect([b.deposit, b.remaining, b.paymentStatus]).toEqual([500, 2000, 'PARTIAL']); });
   it('paid after completing remaining', () => { const b = serialize(base(2500, [500, 2000])); expect([b.deposit, b.remaining, b.paymentStatus]).toEqual([2500, 0, 'PAID']); });
   it('handles cents without float drift', () => { expect(serialize(base(100.3, [0.1, 0.2])).remaining).toBe(100); });
+  it('paid amount is rounded to cents (0.1 + 0.2 = 0.3)', () => { expect(serialize(base(100.3, [0.1, 0.2])).deposit).toBe(0.3); });
 });

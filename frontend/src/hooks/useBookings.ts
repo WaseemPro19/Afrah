@@ -39,6 +39,16 @@ export interface BookingForm {
   deposit?: number | string;
 }
 
+// فحص المبالغ قبل الإرسال للخادم، حتى لا يُحفظ جزء من التعديل ثم يفشل الباقي
+function checkAmounts(total: number, deposit: number) {
+  if (!Number.isFinite(total) || total < 0)
+    throw new Error(tr("المبلغ الكلي غير صالح"));
+  if (!Number.isFinite(deposit) || deposit < 0)
+    throw new Error(tr("مبلغ العربون غير صالح"));
+  if (deposit > total)
+    throw new Error(tr("العربون المدفوع أكبر من المبلغ الكلي"));
+}
+
 function useInvalidate() {
   const qc = useQueryClient();
   return () => qc.invalidateQueries();
@@ -50,6 +60,7 @@ export function useBookingActions() {
   async function addBooking(f: BookingForm) {
     const total = Number(f.total ?? 0);
     const deposit = Number(f.deposit ?? 0);
+    checkAmounts(total, deposit);
     await api.post("/bookings", {
       name: f.name,
       phone: f.phone,
@@ -66,7 +77,11 @@ export function useBookingActions() {
   async function updateBooking(id: number, f: BookingForm) {
     const total = Number(f.total ?? 0);
     const deposit = Number(f.deposit ?? 0);
+    checkAmounts(total, deposit);
     const cur = (await api.get<ApiBooking>(`/bookings/${id}`)).data;
+    const diff = Math.round((deposit - cur.deposit) * 100) / 100;
+    // نرفض تخفيض المدفوع قبل أي تعديل، حتى لا يُحفظ التعديل ثم يظهر الخطأ
+    if (diff < 0) throw new Error(tr("لا يمكن تخفيض المبلغ المدفوع من هنا"));
     await api.patch(`/bookings/${id}`, {
       name: f.name,
       phone: f.phone,
@@ -76,14 +91,11 @@ export function useBookingActions() {
       payMethod: labelToPay(f.payMethod),
       basePrice: total - cur.extraFees + cur.discount,
     });
-    const diff = Math.round((deposit - cur.deposit) * 100) / 100;
     if (diff > 0)
       await api.post(`/bookings/${id}/payments`, {
         amount: diff,
         method: labelToPay(f.payMethod) === "CASH" ? "CASH" : "TRANSFER",
       });
-    else if (diff < 0)
-      throw new Error(tr("لا يمكن تخفيض المبلغ المدفوع من هنا"));
     await inv();
   }
 

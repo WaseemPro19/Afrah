@@ -1,7 +1,7 @@
 // BookingsService — قلب النظام.
 // ينشئ الحجز (من العميل أو من الإدارة) بعد التأكد أن اليوم متاح، ويعدّله، ويغيّر حالته (قبول/رفض/إكمال/إلغاء)،
 // ويحذفه، وينفّذ العمليات الجماعية، ويسجّل الدفعات. وترسل إشعارات للإدارة.
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, HttpException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { PricingService } from '../pricing/pricing.service.js';
@@ -17,10 +17,14 @@ type Full = Prisma.BookingGetPayload<{ include: typeof include }>;
 
 export type PaymentStatus = 'UNPAID' | 'PARTIAL' | 'PAID';
 
+// تقريب لمنزلتين عشريتين حتى لا تظهر فروق مثل 0.30000000000000004 عند جمع الدفعات
+const money = (n: number) => Math.round(n * 100) / 100;
+const STATUS_AR: Record<string, string> = { PENDING: 'قيد الانتظار', CONFIRMED: 'مؤكد', COMPLETED: 'مكتمل', REJECTED: 'مرفوض', CANCELLED: 'ملغى' };
+
 export function serialize(b: Full) {
   const total = num(b.totalPrice);
-  const paid = b.payments.reduce((s, p) => s + num(p.amount), 0);
-  const remaining = Math.round((total - paid) * 100) / 100;
+  const paid = money(b.payments.reduce((s, p) => s + num(p.amount), 0));
+  const remaining = money(total - paid);
   const paymentStatus: PaymentStatus = remaining <= 0 ? 'PAID' : paid > 0 ? 'PARTIAL' : 'UNPAID';
   return {
     id: b.id, status: b.status, date: fmtDay(b.eventDate), daysLeft: daysUntil(b.eventDate),
@@ -48,8 +52,10 @@ export class BookingsService {
   ) {}
 
   private async assertDateOpen(date: string, ignoreId?: number) {
+    // التاريخ غير الموجود (مثل 2027-02-30) كان يتحول بصمت ليوم ثانٍ، فنتأكد أنه يرجع لنفس النص
+    const day = toDay(date);
+    if (isNaN(day.getTime()) || fmtDay(day) !== date) throw new BadRequestException('تاريخ غير صالح');
     if (date < todayStr()) throw new BadRequestException('لا يمكن الحجز في تاريخ ماضٍ');
-    if (isNaN(toDay(date).getTime())) throw new BadRequestException('تاريخ غير صالح');
     const blocked = await this.prisma.availabilityDate.findUnique({ where: { date: toDay(date) } });
     if (blocked?.blocked) throw new ConflictException('هذا اليوم غير متاح للحجز');
     const taken = await this.prisma.booking.findFirst({ where: { eventDate: toDay(date), status: 'CONFIRMED', ...(ignoreId && { id: { not: ignoreId } }) } });
@@ -173,7 +179,7 @@ export class BookingsService {
   private async transition(id: number, from: string[], to: 'CONFIRMED' | 'COMPLETED' | 'REJECTED' | 'CANCELLED') {
     const cur = await this.prisma.booking.findUnique({ where: { id } });
     if (!cur) throw new NotFoundException('الحجز غير موجود');
-    if (!from.includes(cur.status)) throw new BadRequestException(`لا يمكن الانتقال من ${cur.status} إلى ${to}`);
+    if (!from.includes(cur.status)) throw new BadRequestException(`لا يمكن تنفيذ هذه العملية على حجز حالته «${STATUS_AR[cur.status] ?? cur.status}»`);
     if (to === 'CONFIRMED') await this.assertDateOpen(fmtDay(cur.eventDate), id);
     const b = await this.guard(() => this.prisma.booking.update({ where: { id }, data: { status: to }, include }));
     this.changed(id);
@@ -185,7 +191,11 @@ export class BookingsService {
   cancel(id: number) { return this.transition(id, ['PENDING', 'CONFIRMED'], 'CANCELLED'); }
 
   async remove(id: number) {
-    await this.prisma.booking.delete({ where: { id } }).catch(() => { throw new NotFoundException('الحجز غير موجود'); });
+    // نحوّل خطأ «السجل غير موجود» فقط إلى 404، وأي خطأ آخر (مثل انقطاع القاعدة) يبقى كما هو
+    await this.prisma.booking.delete({ where: { id } }).catch((e: unknown) => {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2025') throw new NotFoundException('الحجز غير موجود');
+      throw e;
+    });
     this.changed(id);
     return { ok: true };
   }
@@ -197,7 +207,8 @@ export class BookingsService {
     const results: { id: number; ok: boolean; error?: string }[] = [];
     for (const id of [...new Set(ids)]) {
       try { await fn(id); results.push({ id, ok: true }); }
-      catch (e) { results.push({ id, ok: false, error: (e as Error).message }); }
+      // نعرض رسالة الخطأ فقط إذا كانت رسالة نظامنا بالعربي، وأي خطأ داخلي لا نكشف تفاصيله
+      catch (e) { results.push({ id, ok: false, error: e instanceof HttpException ? e.message : 'تعذّر تنفيذ العملية على هذا الحجز' }); }
     }
     return { results, succeeded: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).length };
   }
@@ -209,8 +220,8 @@ export class BookingsService {
       const cur = await tx.booking.findUnique({ where: { id }, include });
       if (!cur) throw new NotFoundException('الحجز غير موجود');
       if (cur.status !== 'CONFIRMED' && cur.status !== 'COMPLETED') throw new BadRequestException('لا تُسجَّل دفعات إلا لحجز مؤكد');
-      const remaining = num(cur.totalPrice) - cur.payments.reduce((a, p) => a + num(p.amount), 0);
-      if (dto.amount > remaining + 1e-9) throw new BadRequestException(`المبلغ أكبر من المتبقي (${remaining})`);
+      const remaining = money(num(cur.totalPrice) - cur.payments.reduce((a, p) => a + num(p.amount), 0));
+      if (dto.amount > remaining) throw new BadRequestException(`المبلغ أكبر من المتبقي (${remaining})`);
       await tx.payment.create({ data: { bookingId: id, amount: dto.amount, method: dto.method } });
       return tx.booking.findUniqueOrThrow({ where: { id }, include });
     });

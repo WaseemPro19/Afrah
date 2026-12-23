@@ -52,5 +52,7 @@ export function errMsg(e: unknown): string {
     if (typeof m === "string") return arabicOnly(m);
     if (!e.response) return "تعذّر الاتصال بالخادم";
   }
+  // خطأ عادي رسالته عربية (مثل فحص المبالغ قبل الإرسال) نعرضه كما هو
+  if (e instanceof Error && /[\u0600-\u06FF]/.test(e.message)) return e.message;
   return "حدث خطأ غير متوقع";
 }
