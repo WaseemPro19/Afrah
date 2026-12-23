@@ -8,10 +8,12 @@ import LoadingSpinner from "../components/LoadingSpinner";
 export default function ProtectedRoute({
   children,
   adminOnly = false,
+
 }: {
   children: ReactNode;
   adminOnly?: boolean;
-}) {
+})
+ {
   const { user, loading } = useAuth();
   if (loading) return <LoadingSpinner variant="page" />;
   if (!user || user.role === "CUSTOMER" || (adminOnly && user.role !== "ADMIN"))

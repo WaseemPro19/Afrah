@@ -44,6 +44,8 @@ function arabicOnly(m: string): string {
 // يحوّل خطأ الـ الايبياي إلى رسالة عربية للعرض(api)
 export function errMsg(e: unknown): string {
   if (axios.isAxiosError(e)) {
+    if (e.response?.status === 429)
+      return "محاولات كثيرة، انتظر دقيقة ثم أعد المحاولة";
     const m = e.response?.data?.message;
     if (Array.isArray(m))
       return [...new Set(m.map((x) => arabicOnly(String(x))))].join("، ");

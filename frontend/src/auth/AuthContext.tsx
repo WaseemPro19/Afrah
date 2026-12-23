@@ -1,7 +1,8 @@
 // إدارة تسجيل الدخول وإنشاء الحساب وتسجيل الخروج وبيانات المستخدم الحالي
-// استعادة جلسة المستخدم عند فتح الموقع
+// استعادة جلسة المستخدم عند فتح الموقع 
 import {
   createContext,
+
   useCallback,
   useContext,
   useEffect,
@@ -24,13 +25,13 @@ interface Ctx {
   login: (email: string, password: string) => Promise<AuthUser>;
   register: (b: {
     email: string;
+    
     password: string;
     fullName: string;
     phone: string;
   }) => Promise<AuthUser>;
   logout: () => void;
 }
-
 const AuthCtx = createContext<Ctx | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
